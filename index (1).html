@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía del Algoritmo de Instagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a1a; padding: 16px; }
+  .wrap { max-width: 700px; margin: 0 auto; padding-bottom: 40px; }
+
+  h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin: 20px 0 4px; }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 24px; }
+  h2 { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: .08em; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 14px; }
+  .card.featured { border: 2px solid #2979e8; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .badge.blue   { background: #e6f1fb; color: #0c447c; }
+  .badge.green  { background: #eaf3de; color: #3b6d11; }
+  .badge.amber  { background: #faeeda; color: #854f0b; }
+  .badge.gray   { background: #f1efe8; color: #5f5e5a; }
+  .badge.coral  { background: #faece7; color: #712b13; }
+  .card-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .card-sub { font-size: 12px; color: #555; line-height: 1.5; }
+  .reach-bar { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .reach-label { font-size: 11px; color: #888; width: 55px; flex-shrink: 0; }
+  .bar-wrap { flex: 1; background: #eee; border-radius: 4px; height: 6px; overflow: hidden; }
+  .bar-fill { height: 6px; border-radius: 4px; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+  .flow-step { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 9px 12px; font-size: 12px; text-align: center; flex: 1; min-width: 100px; line-height: 1.4; }
+  .flow-arrow { color: #aaa; font-size: 16px; flex-shrink: 0; }
+  .flow-note { background: #f1efe8; border-radius: 8px; padding: 12px; font-size: 12px; color: #555; line-height: 1.6; }
+
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metric { background: #f0f0ee; border-radius: 8px; padding: 12px; text-align: center; }
+  .metric-val { font-size: 18px; font-weight: 600; }
+  .metric-lbl { font-size: 12px; color: #444; margin-top: 3px; font-weight: 500; }
+  .metric-note { font-size: 10px; color: #888; margin-top: 3px; }
+
+  .tip-list { display: flex; flex-direction: column; gap: 8px; }
+  .tip { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 12px; }
+  .tip-num { font-size: 12px; font-weight: 700; color: #2979e8; background: #e6f1fb; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .tip-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+  .tip-desc { font-size: 12px; color: #555; line-height: 1.5; }
+
+  @media (max-width: 420px) {
+    .cards { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: repeat(2, 1fr); }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .flow-step { width: 100%; min-width: unset; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Guía del Algoritmo de Instagram</h1>
+  <p class="subtitle">Cómo funciona, qué publicar y cómo llegar a más personas sin pagar</p>
+
+  <h2>Tipos de contenido: ¿a quién llega?</h2>
+  <div class="cards">
+    <div class="card featured">
+      <span class="badge blue">Máximo alcance</span>
+      <div class="card-title">Reels</div>
+      <div class="card-sub">El formato con mayor alcance orgánico. Instagram lo prioriza en exploración y llega a personas que NO te siguen.</div>
+      <div class="reach-bar"><span class="reach-label">Alcance</span><div class="bar-wrap"><div class="bar-fill" style="width:95%;background:#2979e8"></div></div></div>
+    </div>
+    <div class="card">
+      <span class="badge green">Alcance medio</span>
+      <div class="card-title">Carrusel de fotos</div>
+      <div class="card-sub">Genera más tiempo de visualización. Puede llegar a no seguidores si recibe guardados y compartidos.</div>
+      <div class="reach-bar"><span class="reach-label">Alcance</span><div class="bar-wrap"><div class="bar-fill" style="width:60%;background:#639922"></div></div></div>
+    </div>
+    <div class="card">
+      <span class="badge amber">Alcance limitado</span>
+      <div class="card-title">Foto estática</div>
+      <div class="card-sub">Llega principalmente a tus seguidores. Muy poco alcance orgánico a nuevas personas.</div>
+      <div class="reach-bar"><span class="reach-label">Alcance</span><div class="bar-wrap"><div class="bar-fill" style="width:30%;background:#ef9f27"></div></div></div>
+    </div>
+    <div class="card">
+      <span class="badge coral">Solo seguidores</span>
+      <div class="card-title">Historias (Stories)</div>
+      <div class="card-sub">Solo las ven tus seguidores. Duran 24h. Perfectas para fidelizar, no para crecer.</div>
+      <div class="reach-bar"><span class="reach-label">Alcance</span><div class="bar-wrap"><div class="bar-fill" style="width:15%;background:#d85a30"></div></div></div>
+    </div>
+    <div class="card">
+      <span class="badge gray">Depende del tema</span>
+      <div class="card-title">Lives (en vivo)</div>
+      <div class="card-sub">Notifica a seguidores. Con mucha interacción puede aparecer en exploración.</div>
+      <div class="reach-bar"><span class="reach-label">Alcance</span><div class="bar-wrap"><div class="bar-fill" style="width:40%;background:#888780"></div></div></div>
+    </div>
+  </div>
+
+  <h2>Cómo funciona el algoritmo paso a paso</h2>
+  <div class="flow">
+    <div class="flow-step">Publicas contenido</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Instagram lo muestra al ~10% de tus seguidores</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Mide likes, guardados, comentarios y tiempo visto</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Si responde bien → amplifica a más seguidores</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Si sigue bien → entra a Explorar y Reels de no seguidores</div>
+  </div>
+  <div class="flow-note">Las primeras 24–48 horas son críticas. El algoritmo decide en ese lapso si vale la pena amplificar tu contenido. Publicar en el horario correcto marca la diferencia.</div>
+
+  <h2>Las métricas que más pesan</h2>
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-val" style="color:#185fa5">★★★</div><div class="metric-lbl">Guardados</div><div class="metric-note">La señal más fuerte</div></div>
+    <div class="metric"><div class="metric-val" style="color:#185fa5">★★★</div><div class="metric-lbl">Compartidos</div><div class="metric-note">Viralización directa</div></div>
+    <div class="metric"><div class="metric-val" style="color:#3b6d11">★★</div><div class="metric-lbl">Comentarios</div><div class="metric-note">Peso alto si son largos</div></div>
+    <div class="metric"><div class="metric-val" style="color:#3b6d11">★★</div><div class="metric-lbl">Tiempo visto</div><div class="metric-note">Clave en Reels</div></div>
+    <div class="metric"><div class="metric-val" style="color:#854f0b">★</div><div class="metric-lbl">Likes</div><div class="metric-note">Pesa menos que antes</div></div>
+    <div class="metric"><div class="metric-val" style="color:#854f0b">★</div><div class="metric-lbl">Visitas al perfil</div><div class="metric-note">Señal de interés</div></div>
+  </div>
+
+  <h2>10 tips para que tu contenido llegue lejos</h2>
+  <div class="tip-list">
+    <div class="tip"><div class="tip-num">1</div><div><div class="tip-title">Publica Reels, siempre</div><div class="tip-desc">Es el único formato que Instagram distribuye masivamente a personas que no te siguen. Si quieres crecer, los Reels son el camino.</div></div></div>
+    <div class="tip"><div class="tip-num">2</div><div><div class="tip-title">Los primeros 3 segundos lo son todo</div><div class="tip-desc">Si el video no engancha en los primeros 3 segundos, la gente se va. Empieza con algo que genere curiosidad, sorpresa o movimiento.</div></div></div>
+    <div class="tip"><div class="tip-num">3</div><div><div class="tip-title">Busca los guardados, no los likes</div><div class="tip-desc">Crea contenido que la gente quiera guardar: tutoriales, listas útiles, consejos prácticos. Es la señal más poderosa para el algoritmo.</div></div></div>
+    <div class="tip"><div class="tip-num">4</div><div><div class="tip-title">Publica con consistencia</div><div class="tip-desc">3–5 veces por semana es ideal. El algoritmo favorece cuentas activas. No desaparezcas una semana y vuelvas con todo.</div></div></div>
+    <div class="tip"><div class="tip-num">5</div><div><div class="tip-title">Responde todos los comentarios (primeras horas)</div><div class="tip-desc">Responder rápido genera más interacción y le dice al algoritmo que tu post está activo. Cada respuesta cuenta.</div></div></div>
+    <div class="tip"><div class="tip-num">6</div><div><div class="tip-title">Usa hashtags específicos, no generales</div><div class="tip-desc">Evita #foto o #travel con millones de posts. Usa 5–10 hashtags medianos (50k–500k posts) relacionados a tu nicho real.</div></div></div>
+    <div class="tip"><div class="tip-num">7</div><div><div class="tip-title">Hora de publicación importa</div><div class="tip-desc">Publica cuando tu audiencia está activa. Martes a jueves entre 11am–1pm o 7pm–9pm suelen funcionar bien.</div></div></div>
+    <div class="tip"><div class="tip-num">8</div><div><div class="tip-title">Carrusel = más tiempo en pantalla</div><div class="tip-desc">Un carrusel de 8–10 slides bien diseñado puede superar a muchas fotos solas en términos de alcance.</div></div></div>
+    <div class="tip"><div class="tip-num">9</div><div><div class="tip-title">Las historias no te hacen crecer, pero fidelizan</div><div class="tip-desc">Úsalas para conectar con seguidores actuales: encuestas, preguntas, detrás de cámara. No esperes crecer por stories.</div></div></div>
+    <div class="tip"><div class="tip-num">10</div><div><div class="tip-title">Nicho claro = algoritmo feliz</div><div class="tip-desc">Si tu cuenta publica sobre todo, el algoritmo no sabe a quién mostrarte. Define un tema central y mantente en él.</div></div></div>
+  </div>
+
+</div>
+</body>
+</html>
